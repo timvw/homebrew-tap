@@ -5,21 +5,21 @@
 class Wt < Formula
   desc "Fast, simple Git worktree helper"
   homepage "https://github.com/timvw/wt"
-  version "0.4.0"
+  version "0.5.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/timvw/wt/releases/download/v0.4.0/wt_0.4.0_darwin_amd64.tar.gz"
-      sha256 "6e4fc7faa6375ccca56cbdb714d420555d101fa9cd3b245a72e32a7bf1aab52c"
+      url "https://github.com/timvw/wt/releases/download/v0.5.0/wt_0.5.0_darwin_amd64.tar.gz"
+      sha256 "928e2486b89491c8ef2e2edd6e0db6682c3acb73d54ef8a196f746b5b1d211df"
 
       define_method(:install) do
         bin.install "wt"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/timvw/wt/releases/download/v0.4.0/wt_0.4.0_darwin_arm64.tar.gz"
-      sha256 "6f991ede879e3f2a4268914845d15e710e5d8b4deec2a4177569c1abfb89bba4"
+      url "https://github.com/timvw/wt/releases/download/v0.5.0/wt_0.5.0_darwin_arm64.tar.gz"
+      sha256 "c44b7a037fd6f17db84bd87349ce43cc1d6f465dc8ddc4352d9a79224f0ae7e3"
 
       define_method(:install) do
         bin.install "wt"
@@ -29,15 +29,15 @@ class Wt < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/timvw/wt/releases/download/v0.4.0/wt_0.4.0_linux_amd64.tar.gz"
-      sha256 "7cfbeb1903da29c24ff04576f603d6b2e371db0d5971c42bcae99d071dc3cef6"
+      url "https://github.com/timvw/wt/releases/download/v0.5.0/wt_0.5.0_linux_amd64.tar.gz"
+      sha256 "a9fa6c3158ee7f8a79a145f56cc67a42a01eefa8c9b4c6e85ffd04c871ab3632"
       define_method(:install) do
         bin.install "wt"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/timvw/wt/releases/download/v0.4.0/wt_0.4.0_linux_arm64.tar.gz"
-      sha256 "1170d99d1e8ca2c127f5b9297962f93f282d351584faf0a08d9613c7e3408fc0"
+      url "https://github.com/timvw/wt/releases/download/v0.5.0/wt_0.5.0_linux_arm64.tar.gz"
+      sha256 "0c19c6ab0aa3b76d43660fadb1bee0f4102f618bae905efe34c3989afbd0d6e2"
       define_method(:install) do
         bin.install "wt"
       end
