@@ -5,7 +5,6 @@
 class Wt < Formula
   desc "Fast, simple Git worktree helper"
   homepage "https://github.com/timvw/wt"
-  version "0.5.0"
   license "MIT"
 
   on_macos do
