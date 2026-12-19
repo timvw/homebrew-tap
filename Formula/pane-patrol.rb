@@ -5,7 +5,6 @@
 class PanePatrol < Formula
   desc "ZFC-compliant terminal pane monitor for AI coding agents"
   homepage "https://github.com/timvw/pane-patrol"
-  version "0.4.0"
   license "MIT"
 
   on_macos do
