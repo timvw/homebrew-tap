@@ -65,6 +65,16 @@ jobs:
           ADDED_FORMULAE: ${{ steps.packages-detect.outputs.added_formulae }}
           DELETED_FORMULAE: ${{ steps.packages-detect.outputs.deleted_formulae }}
 
+      - run: |
+          brew test-bot --only-casks \
+            --testing-casks="$TESTING_CASKS" \
+            --added-casks="$ADDED_CASKS"
+        if: >-
+          !cancelled() && steps.packages-detect.outcome == 'success' && steps.packages-detect.outputs.testing_casks != ''
+        env:
+          TESTING_CASKS: ${{ steps.packages-detect.outputs.testing_casks }}
+          ADDED_CASKS: ${{ steps.packages-detect.outputs.added_casks }}
+
       - name: Upload bottles as artifact
         if: always() && steps.packages-detect.outputs.testing_formulae
         uses: actions/upload-artifact@v7
