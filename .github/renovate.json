@@ -2,13 +2,26 @@
   "extends": [
     "config:recommended"
   ],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "labels": [
     "renovate"
   ],
   "packageRules": [
     {
-      "matchFiles": [
+      "description": "Homebrew/actions has no major-version tags, only date-based release tags (e.g. 2026.12.16.1). Pin to those so Renovate can track them; branch refs such as @master are not updated and broke when Homebrew renamed master to main.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "Homebrew/actions"
+      ],
+      "versioning": "regex:^(?<major>\\d{4})\\.(?<minor>\\d{2})\\.(?<patch>\\d{2})\\.(?<build>\\d+)$",
+      "groupName": "Homebrew/actions"
+    },
+    {
+      "matchFileNames": [
         "Formula/wt.rb"
       ],
       "matchManagers": [
@@ -54,8 +67,8 @@
   "customManagers": [
     {
       "customType": "regex",
-      "fileMatch": [
-        "^Formula/qv\\.rb$"
+      "managerFilePatterns": [
+        "/^Formula/qv\\.rb$/"
       ],
       "matchStrings": [
         "url \"https://github\\.com/timvw/qv/releases/download/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/qv-(?:aarch64|x86_64)-apple-darwin\\.tar\\.gz\"\\s*\\n\\s*sha256 \"(?<currentDigest>[a-f0-9]{64})\""
@@ -65,8 +78,8 @@
     },
     {
       "customType": "regex",
-      "fileMatch": [
-        "^Formula/bose\\.rb$"
+      "managerFilePatterns": [
+        "/^Formula/bose\\.rb$/"
       ],
       "matchStrings": [
         "url \"https://github\\.com/timvw/bose/releases/download/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/bose-v\\d+\\.\\d+\\.\\d+-apple-darwin-universal\\.tar\\.gz\"\\s*\\n\\s*sha256 \"(?<currentDigest>[a-f0-9]{64})\""
