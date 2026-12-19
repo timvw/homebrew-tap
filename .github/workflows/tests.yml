@@ -65,8 +65,11 @@ jobs:
           ADDED_FORMULAE: ${{ steps.packages-detect.outputs.added_formulae }}
           DELETED_FORMULAE: ${{ steps.packages-detect.outputs.deleted_formulae }}
 
+      # --skip-new: this is a personal tap. `brew audit --new` adds Homebrew/cask's
+      # notability rule (stars/forks/watchers), which only applies to the official
+      # homebrew/cask tap. New casks still get `brew audit --strict` instead.
       - run: |
-          brew test-bot --only-casks \
+          brew test-bot --only-casks --skip-new \
             --testing-casks="$TESTING_CASKS" \
             --added-casks="$ADDED_CASKS"
         if: >-
